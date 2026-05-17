@@ -1,0 +1,154 @@
+{
+  "session_id": "20260517_141936_580559",
+  "generated_at": "2026-05-17T14:21:49.028865",
+  "output_mode": "separate",
+  "headers": [
+    "合同编号",
+    "甲方",
+    "合同金额",
+    "签订日期",
+    "乙方"
+  ],
+  "field_details": {
+    "测试合同1.docx": {
+      "合同编号": {
+        "field": "合同编号",
+        "value": "CG-2026-SH-045",
+        "confidence": 1.0,
+        "source": "测试合同 1.docx",
+        "context": "【来源文件：测试合同 1.docx | 第 1 页 | 块 0】合同编号：CG-2026-SH-045"
+      },
+      "甲方": {
+        "field": "甲方",
+        "value": "上海宏远科技有限公司",
+        "confidence": 1.0,
+        "source": "测试合同 1.docx",
+        "context": "【来源文件：测试合同 1.docx | 第 1 页 | 块 0】甲方（采购方）：* 公司名称：上海宏远科技有限公司"
+      },
+      "合同金额": {
+        "field": "合同金额",
+        "value": "¥1,105,000.00",
+        "confidence": 1.0,
+        "source": "测试合同 1.docx",
+        "context": "【来源文件：测试合同 1.docx | 第 1 页 | 块 6】合计 人民币（大写）：壹佰壹拾万伍仟元整（¥1,105,000.00）"
+      },
+      "签订日期": {
+        "field": "签订日期",
+        "value": "2026 年 5 月 6 日",
+        "confidence": 1.0,
+        "source": "测试合同 1.docx",
+        "context": "【来源文件：测试合同 1.docx | 第 1 页 | 块 0】签订日期：2026 年 5 月 6 日"
+      },
+      "乙方": {
+        "field": "乙方",
+        "value": "深圳鑫达电子元器件有限公司",
+        "confidence": 1.0,
+        "source": "测试合同 1.docx",
+        "context": "【来源文件：测试合同 1.docx | 第 1 页 | 块 0】乙方（供应方）：* 公司名称：深圳鑫达电子元器件有限公司"
+      }
+    },
+    "测试合同2.docx": {
+      "合同编号": {
+        "field": "合同编号",
+        "value": "CG-2026-SH-088",
+        "confidence": 1.0,
+        "source": "测试合同 2.docx",
+        "context": "合同编号：CG-2026-SH-088"
+      },
+      "甲方": {
+        "field": "甲方",
+        "value": "上海智远机器人有限公司",
+        "confidence": 1.0,
+        "source": "测试合同 2.docx",
+        "context": "甲方（采购方）：* 公司名称：上海智远机器人有限公司"
+      },
+      "合同金额": {
+        "field": "合同金额",
+        "value": "¥490,000.00",
+        "confidence": 1.0,
+        "source": "测试合同 2.docx",
+        "context": "合计 人民币（大写）：肆拾玖万元整（¥490,000.00）"
+      },
+      "签订日期": {
+        "field": "签订日期",
+        "value": "2026 年 5 月 15 日",
+        "confidence": 1.0,
+        "source": "测试合同 2.docx",
+        "context": "签订日期：2026 年 5 月 15 日"
+      },
+      "乙方": {
+        "field": "乙方",
+        "value": "东莞高科精密模具有限公司",
+        "confidence": 1.0,
+        "source": "测试合同 2.docx",
+        "context": "乙方（供应方）：* 公司名称：东莞高科精密模具有限公司"
+      }
+    },
+    "测试合同3.docx": {
+      "合同编号": {
+        "field": "合同编号",
+        "value": "CG-2026-BJ-112",
+        "confidence": 1.0,
+        "source": "测试合同 3.docx | 第 1 页 | 块 0",
+        "context": "合同编号：CG-2026-BJ-112"
+      },
+      "甲方": {
+        "field": "甲方",
+        "value": "北京云图科技有限公司",
+        "confidence": 1.0,
+        "source": "测试合同 3.docx | 第 1 页 | 块 0",
+        "context": "甲方（采购方）：* 公司名称：北京云图科技有限公司"
+      },
+      "合同金额": {
+        "field": "合同金额",
+        "value": "¥254,500.00",
+        "confidence": 1.0,
+        "source": "测试合同 3.docx | 第 1 页 | 块 4",
+        "context": "合计 人民币（大写）：贰拾伍万肆仟伍佰元整（¥254,500.00）"
+      },
+      "签订日期": {
+        "field": "签订日期",
+        "value": "2026 年 5 月 20 日",
+        "confidence": 1.0,
+        "source": "测试合同 3.docx | 第 1 页 | 块 0",
+        "context": "签订日期：2026 年 5 月 20 日"
+      },
+      "乙方": {
+        "field": "乙方",
+        "value": "杭州智芯物联网技术有限公司",
+        "confidence": 1.0,
+        "source": "测试合同 3.docx | 第 1 页 | 块 0",
+        "context": "乙方（供应方）：* 公司名称：杭州智芯物联网技术有限公司"
+      }
+    }
+  },
+  "errors": [],
+  "logs_tail": [
+    {
+      "action": "PreprocessingAgent",
+      "detail": "处理完成：D:\\browser\\homework\\document-agent\\document-agent\\uploads\\20260517_141936_580559\\测试合同1.docx，共 7 个文本块"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "批量 LLM：一次请求完成 5 个字段（最快路径）"
+    },
+    {
+      "action": "PreprocessingAgent",
+      "detail": "处理完成：D:\\browser\\homework\\document-agent\\document-agent\\uploads\\20260517_141936_580559\\测试合同2.docx，共 5 个文本块"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "批量 LLM：一次请求完成 5 个字段（最快路径）"
+    },
+    {
+      "action": "PreprocessingAgent",
+      "detail": "处理完成：D:\\browser\\homework\\document-agent\\document-agent\\uploads\\20260517_141936_580559\\测试合同3.docx，共 6 个文本块"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "批量 LLM：一次请求完成 5 个字段（最快路径）"
+    }
+  ],
+  "output_table": "D:\\browser\\homework\\document-agent\\document-agent\\outputs\\20260517_141936_580559_结果.xlsx",
+  "filled_template": "D:\\browser\\homework\\document-agent\\document-agent\\outputs\\20260517_141936_580559_台账填写.xlsx"
+}

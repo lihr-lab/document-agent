@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 | 文档智能提取系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>DocExtract<span class="logo-highlight">AI</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">首页</a>
+                <a href="history.html">历史记录</a>
+                <a href="api.html">API文档</a>
+            </div>
+            <div class="nav-user">
+                <i class="fas fa-bell"></i>
+                <div class="user-avatar">AD</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 左侧面板 -->
+        <div class="sidebar">
+            <div class="upload-section">
+                <div class="section-header">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>上传文档</h3>
+                </div>
+
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-file-alt upload-icon"></i>
+                    <p class="upload-text">拖拽文件到此处或点击上传</p>
+                    <p class="upload-hint">支持 PDF、DOC/DOCX、图片，可批量上传</p>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" style="display: none;">
+                    <button class="btn-upload" id="selectFileBtn">
+                        <i class="fas fa-folder-open"></i> 选择文件
+                    </button>
+                </div>
+
+                <div class="file-list">
+                    <div class="file-list-header">
+                        <span>已选文件 (<span id="fileCount">0</span>)</span>
+                        <button class="btn-clear" id="clearFiles" style="display: none;">清空</button>
+                    </div>
+                    <div id="fileItems"></div>
+                </div>
+            </div>
+
+            <div class="template-section">
+                <div class="section-header">
+                    <i class="fas fa-table"></i>
+                    <h3>上传模板</h3>
+                </div>
+
+                <div class="template-upload" id="templateUpload">
+                    <i class="fas fa-file-excel"></i>
+                    <p>点击上传 Excel 模板</p>
+                    <input type="file" id="templateInput" accept=".xlsx,.xls" style="display: none;">
+                </div>
+
+                <div class="template-info" id="templateInfo" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong id="templateName"></strong>
+                        <span>模板已加载</span>
+                    </div>
+                    <button class="btn-remove" id="removeTemplate">×</button>
+                </div>
+
+                <div class="fields-preview" id="fieldsPreview" style="display: none;">
+                    <div class="fields-header">
+                        <i class="fas fa-list"></i>
+                        <span>待提取字段</span>
+                    </div>
+                    <div id="fieldsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧主内容区 -->
+        <div class="main-content">
+            <div class="config-panel">
+                <div class="config-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>高级配置</h3>
+                    <button class="btn-toggle" id="toggleConfig">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+                <div class="config-body" id="configBody">
+                    <div class="config-row">
+                        <div class="config-item">
+                            <label><i class="fas fa-brain"></i> LLM 模型</label>
+                            <select id="llmModel">
+                                <option value="qwen3.5-flash">Qwen 3.5 Flash (快速)</option>
+                                <option value="qwen3.5-27b">Qwen 3.5 27B (平衡)</option>
+                                <option value="qwen3.5-plus">Qwen 3.5 Plus (精准)</option>
+                            </select>
+                        </div>
+                        <div class="config-item">
+                            <label><i class="fas fa-chunk"></i> 提取策略</label>
+                            <select id="extractionMethod">
+                                <option value="hybrid">混合模式 (推荐)</option>
+                                <option value="rag">RAG 检索增强</option>
+                                <option value="direct">LLM 直接提取</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="config-row">
+                        <div class="config-item">
+                            <label><i class="fas fa-code-branch"></i> 分块大小</label>
+                            <input type="range" id="chunkSize" min="500" max="2000" value="1000" step="100">
+                            <span id="chunkSizeValue">1000</span>
+                        </div>
+                        <div class="config-item">
+                            <label><i class="fas fa-overlap"></i> 分块重叠</label>
+                            <input type="range" id="chunkOverlap" min="0" max="500" value="200" step="50">
+                            <span id="chunkOverlapValue">200</span>
+                        </div>
+                    </div>
+                    <div class="config-row">
+                        <div class="config-item">
+                            <label><i class="fas fa-chart-line"></i> 置信度阈值</label>
+                            <input type="range" id="confidenceThreshold" min="0" max="1" value="0.6" step="0.05">
+                            <span id="confidenceValue">0.6</span>
+                        </div>
+                        <div class="config-item">
+                            <label><i class="fas fa-download"></i> 输出格式</label>
+                            <select id="outputFormat">
+                                <option value="separate" selected>逐份模式（推荐）：每个合同一行</option>
+                                <option value="merged">合并模式：多份合同仲裁后汇总成一行</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="config-row">
+                        <div class="config-item">
+                            <label><i class="fas fa-file-export"></i> 导出文件类型</label>
+                            <select id="fileFormat">
+                                <option value="xlsx">Excel (.xlsx)</option>
+                                <option value="csv">CSV (.csv)</option>
+                            </select>
+                        </div>
+                        <div class="config-item config-item-checkbox">
+                            <label class="checkbox-label" for="expandFieldsDiscovery">
+                                <input type="checkbox" id="expandFieldsDiscovery">
+                                <span><i class="fas fa-magic"></i> 智能扩展列（LLM 根据文档补充台账字段，需 API Key）</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-start" id="startBtn" disabled>
+                <i class="fas fa-play"></i> 开始智能提取
+            </button>
+
+            <div class="progress-area" id="progressArea" style="display: none;">
+                <div class="progress-header">
+                    <i class="fas fa-spinner fa-pulse"></i>
+                    <span id="progressStatus">处理中...</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="progress-details" id="progressDetails"></div>
+            </div>
+
+            <div class="result-area" id="resultArea" style="display: none;">
+                <div class="result-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>提取结果</h3>
+                    <button class="btn-download" id="downloadBtn">
+                        <i class="fas fa-download"></i> 下载 Excel
+                    </button>
+                </div>
+
+                <div class="stats-grid" id="statsGrid"></div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <i class="fas fa-table"></i>
+                        <span>数据预览</span>
+                        <input type="text" class="table-search" placeholder="搜索..." id="tableSearch">
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="resultTable">
+                            <thead id="tableHead"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="charts-container" id="chartsContainer" style="display: none;">
+                    <div class="chart-card">
+                        <h4>字段提取成功率</h4>
+                        <canvas id="successChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>处理时间分布</h4>
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-area" id="errorArea" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong>处理出错</strong>
+                    <p id="errorMessage"></p>
+                </div>
+                <button class="btn-close" id="closeError">×</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

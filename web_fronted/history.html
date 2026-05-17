@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史记录 | 文档智能提取系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>DocExtract<span class="logo-highlight">AI</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="history.html" class="active">历史记录</a>
+                <a href="api.html">API文档</a>
+            </div>
+            <div class="nav-user">
+                <i class="fas fa-bell"></i>
+                <div class="user-avatar">AD</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="history-container">
+        <!-- 左侧：历史记录列表 -->
+        <div class="history-sidebar">
+            <div class="history-header">
+                <i class="fas fa-history"></i>
+                <h2>历史记录</h2>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-state">暂无历史记录</div>
+            </div>
+            <button class="btn-clear-history" id="clearHistory" style="display: none;">清空所有历史</button>
+        </div>
+
+        <!-- 右侧：详情展示 -->
+        <div class="history-detail">
+            <div class="detail-header">
+                <i class="fas fa-info-circle"></i>
+                <h3>详情</h3>
+            </div>
+            <div class="detail-content" id="detailContent">
+                <div class="empty-state">
+                    <i class="fas fa-folder-open" style="font-size: 64px; color: #ccc; margin-bottom: 16px;"></i>
+                    <p>请从左侧选择一条记录查看详情</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="history.js"></script>
+</body>
+</html>
