@@ -2,6 +2,7 @@
 let uploadedFiles = [];
 let templateFile = null;
 let sessionId = null;
+const API_BASE = 'http://127.0.0.1:5000';
 
 // ========== 等待页面加载完成 ==========
 document.addEventListener('DOMContentLoaded', function() {
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // ========== 初始化 ==========
 function init() {
     console.log('初始化开始...');
+    checkApiHealth();
     
     // 文档上传
     const selectFileBtn = document.getElementById('selectFileBtn');
@@ -112,6 +114,38 @@ function init() {
     setupSliders();
     
     console.log('初始化完成！');
+}
+
+async function checkApiHealth() {
+    try {
+        await apiFetch('/api/health', {method: 'GET'});
+        console.log('✅ 后端 API 连接正常');
+    } catch (error) {
+        console.warn('⚠️ 后端 API 暂不可用:', error.message);
+    }
+}
+
+async function apiFetch(path, options = {}) {
+    const url = `${API_BASE}${path}`;
+    let response;
+    try {
+        response = await fetch(url, options);
+    } catch (error) {
+        throw new Error(
+            `无法连接后端服务（${url}）。请确认 Flask 已在 127.0.0.1:5000 启动，并使用项目的 document-agent Python 环境运行 api_server.py。`
+        );
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    const body = contentType.includes('application/json')
+        ? await response.json()
+        : await response.text();
+
+    if (!response.ok) {
+        const message = typeof body === 'object' && body.error ? body.error : String(body).slice(0, 300);
+        throw new Error(`后端请求失败（HTTP ${response.status}）：${message}`);
+    }
+    return body;
 }
 
 // ========== 处理文件选择 ==========
@@ -270,11 +304,10 @@ async function startProcessing() {
     try {
         updateProgress(10, '上传文件中...');
         
-        const uploadRes = await fetch('http://127.0.0.1:5000/api/upload', {
+        const uploadData = await apiFetch('/api/upload', {
             method: 'POST',
             body: formData
         });
-        const uploadData = await uploadRes.json();
         
         if (!uploadData.success) throw new Error(uploadData.error);
         
@@ -297,15 +330,15 @@ async function startProcessing() {
             extraction_method: getValue('extractionMethod', 'hybrid'),
             output_mode: getValue('outputFormat', 'separate'),
             file_format: getValue('fileFormat', 'xlsx'),
+            enable_contract_audit: true,
             expand_fields_with_discovery: Boolean(document.getElementById('expandFieldsDiscovery')?.checked)
         };
         
-        const processRes = await fetch(`http://127.0.0.1:5000/api/process/${sessionId}`, {
+        const processData = await apiFetch(`/api/process/${sessionId}`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(config)
         });
-        const processData = await processRes.json();
         
         if (!processData.success) throw new Error(processData.error);
         
@@ -384,7 +417,7 @@ function displayResults(data) {
 // ========== 下载结果 ==========
 async function downloadResult() {
     if (!sessionId) return;
-    window.location.href = `http://127.0.0.1:5000/api/download/${sessionId}`;
+    window.location.href = `${API_BASE}/api/download/${sessionId}`;
 }
 
 // ========== 显示错误 ==========

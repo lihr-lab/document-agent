@@ -33,6 +33,7 @@ class FillingAgent:
         self.context.log("FillingAgent", f"模板表头：{headers}")
 
         extraction_results = self.context.get_all_results()
+        headers = self._ensure_result_headers(ws, headers, extraction_results)
 
         for k, v in extraction_results.items():
             self.context.log("FillingAgent", f"  字段 {k}: {self._extract_value(v)}")
@@ -60,6 +61,7 @@ class FillingAgent:
         ws = wb.active
         headers = self._read_headers(ws)
         extraction_results = self.context.get_all_results()
+        headers = self._ensure_result_headers(ws, headers, extraction_results)
         grouped_results = self._group_by_source(extraction_results)
 
         next_row = self._find_next_empty_row(ws)
@@ -140,6 +142,16 @@ class FillingAgent:
             if cell_value:
                 headers.append(str(cell_value).strip())
         return headers
+
+    def _ensure_result_headers(self, ws, headers: List[str], results: Dict[str, Any]) -> List[str]:
+        """模板缺少新增审计字段时自动追加列，保证台账能亮出风险。"""
+        out = list(headers)
+        for field_name in results.keys():
+            if field_name in out:
+                continue
+            out.append(field_name)
+            ws.cell(row=1, column=len(out), value=field_name)
+        return out
 
     def _find_next_empty_row(self, ws) -> int:
         for row in range(2, ws.max_row + 2):

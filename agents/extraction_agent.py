@@ -22,6 +22,10 @@ from tools.conflict_resolver import (
     merge_unique_sources,
     resolve_by_policy,
 )
+from tools.contract_auditor import (
+    audit_contract_chunks,
+    audit_result_for_header,
+)
 
 
 class ExtractionAgent:
@@ -221,6 +225,7 @@ class ExtractionAgent:
             )
             for field_name in template_headers:
                 results[field_name] = {"value": "ERROR", "confidence": 0}
+            self._inject_contract_audit_results(template_headers, results, all_chunks)
             self.context.extraction_results = results
             self.context.log("ExtractionAgent", "已跳过 LLM 调用（缺少 API Key）")
             return results
@@ -251,6 +256,7 @@ class ExtractionAgent:
                         )
                         for field_name in template_headers
                     }
+                    self._inject_contract_audit_results(template_headers, results, all_chunks)
                     self.context.extraction_results = results
                     return results
 
@@ -308,9 +314,46 @@ class ExtractionAgent:
             self._ner_once_hint = ""
 
         results = {field_name: results.get(field_name, {"value": "ERROR", "confidence": 0}) for field_name in template_headers}
+        self._inject_contract_audit_results(template_headers, results, all_chunks)
         self.context.extraction_results = results
         self.context.log("ExtractionAgent", f"提取完成，共 {len(results)} 个字段")
         return results
+
+    def _inject_contract_audit_results(
+        self,
+        template_headers: List[str],
+        results: Dict[str, Any],
+        chunks: List[TextChunk],
+    ) -> None:
+        """用确定性合同审计器补齐风险字段，降低隐蔽条款漏报。"""
+        if not template_headers or not chunks:
+            return
+
+        audit = audit_contract_chunks(chunks)
+        for field_name in template_headers:
+            rule_result = audit_result_for_header(field_name, audit)
+            if not rule_result:
+                continue
+            current = results.get(field_name)
+            current_value = ""
+            if isinstance(current, dict):
+                current_value = str(current.get("final_value", current.get("value", "")) or "")
+            elif current is not None:
+                current_value = str(current)
+
+            if (
+                not current_value
+                or current_value in ("NOT_FOUND", "ERROR", "LLM_ERROR")
+                or "未发现" in current_value
+                or audit.get("has_legal_risk")
+            ):
+                results[field_name] = rule_result
+
+        if audit.get("has_legal_risk"):
+            self.context.log(
+                "ContractAuditor",
+                f"触发合同审计风险：{audit.get('risk_level')}，{len(audit.get('risks') or [])} 项",
+            )
 
     def _extract_field_task(
         self,

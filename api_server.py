@@ -22,6 +22,11 @@ from agents.extraction_agent import ExtractionAgent
 from agents.filling_agent import FillingAgent
 from config import settings
 from tools.field_discovery import suggest_additional_fields, merge_header_lists
+from tools.contract_auditor import (
+    AUTO_HEADERS,
+    CROSS_DOC_HEADERS,
+    analyze_cross_document_relations,
+)
 
 app = Flask(__name__)
 CORS(app)
@@ -60,6 +65,26 @@ def _save_dataframe(df: pd.DataFrame, output_base: Path, file_format: str) -> Pa
     output_path = output_base.with_suffix(".xlsx")
     df.to_excel(output_path, index=False)
     return output_path
+
+
+def _ensure_audit_headers(headers: List[str], enabled: bool = True) -> List[str]:
+    """默认补充审计字段，确保模板没写风险列时也能主动报警。"""
+    if not enabled:
+        return headers
+    out = list(headers)
+    for h in AUTO_HEADERS:
+        if h not in out:
+            out.append(h)
+    return out
+
+
+def _prepare_cross_document_relations(files: List[str]) -> Dict[str, Dict[str, Any]]:
+    """预扫描整批文件，识别补充/变更/续签协议与原合同关系。"""
+    context = SharedContext()
+    preprocessor = PreprocessingAgent(context)
+    for file_path in files:
+        preprocessor.process(file_path)
+    return analyze_cross_document_relations(context.get_chunks())
 
 
 @app.route('/api/upload', methods=['POST'])
@@ -139,6 +164,12 @@ def process_documents(session_id):
         headers = list(session_info['headers'])
         if not headers:
             return jsonify({'success': False, 'error': '模板表头为空，无法提取'}), 400
+        headers = _ensure_audit_headers(
+            headers,
+            enabled=bool(config.get('enable_contract_audit', True)),
+        )
+        session_info['headers'] = headers
+        processing_status[session_id]['headers'] = headers
 
         expand_discovery = bool(config.get('expand_fields_with_discovery'))
 
@@ -148,6 +179,7 @@ def process_documents(session_id):
         all_errors: List[str] = []
         all_logs: List[Dict[str, Any]] = []
         shared_context = None
+        cross_doc_relations: Dict[str, Dict[str, Any]] = {}
 
         if output_mode == 'merged':
             shared_context = SharedContext()
@@ -170,6 +202,25 @@ def process_documents(session_id):
 
             extractor = ExtractionAgent(shared_context, extraction_method=extraction_method)
             merged_result = extractor.extract_fields(headers, [])
+            cross_doc_relations = analyze_cross_document_relations(shared_context.get_chunks())
+            if cross_doc_relations:
+                relation_lines = []
+                decision_lines = []
+                for source, rel in cross_doc_relations.items():
+                    relation_lines.append(f"{source}: {_extract_display_value(rel.get('跨文档关联', ''))}")
+                    decision_lines.append(f"{source}: {_extract_display_value(rel.get('整合决策', ''))}")
+                merged_result["跨文档关联"] = {
+                    "field": "跨文档关联",
+                    "value": "\n".join(relation_lines),
+                    "confidence": 0.85,
+                    "source": "整批文档",
+                }
+                merged_result["整合决策"] = {
+                    "field": "整合决策",
+                    "value": "\n".join(decision_lines),
+                    "confidence": 0.85,
+                    "source": "整批文档",
+                }
 
             merged_row = {'文件名': f"合并结果({len(session_info['files'])}个文档)"}
             for field in headers:
@@ -181,6 +232,12 @@ def process_documents(session_id):
             all_errors = list(shared_context.get_errors())
             all_logs = list(shared_context.get_logs())
         else:
+            if bool(config.get('enable_contract_audit', True)):
+                try:
+                    cross_doc_relations = _prepare_cross_document_relations(session_info['files'])
+                except Exception as rel_exc:
+                    all_errors.append(f'跨文档关联分析: {rel_exc}')
+
             if expand_discovery:
                 scout = SharedContext()
                 scout_pre = PreprocessingAgent(scout)
@@ -199,14 +256,19 @@ def process_documents(session_id):
 
                 extractor = ExtractionAgent(context, extraction_method=extraction_method)
                 result = extractor.extract_fields(headers, [os.path.basename(file_path)])
+                file_name = os.path.basename(file_path)
+                relation_fields = cross_doc_relations.get(file_name, {})
+                for rel_field in CROSS_DOC_HEADERS:
+                    if rel_field in headers and rel_field in relation_fields:
+                        result[rel_field] = relation_fields[rel_field]
 
-                doc_result = {'文件名': os.path.basename(file_path)}
+                doc_result = {'文件名': file_name}
                 for field in headers:
                     doc_result[field] = _extract_display_value(result.get(field, ''))
                 doc_result['文本块数'] = len(chunks)
                 doc_result['处理时间'] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 all_results.append(doc_result)
-                field_details[os.path.basename(file_path)] = result
+                field_details[file_name] = result
 
                 all_errors.extend(context.get_errors())
                 all_logs.extend(context.get_logs())
@@ -327,4 +389,10 @@ def health_check():
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    debug_enabled = os.environ.get('DOC_AGENT_DEBUG', '0').lower() in ('1', 'true', 'yes')
+    app.run(
+        host='0.0.0.0',
+        port=5000,
+        debug=debug_enabled,
+        use_reloader=debug_enabled,
+    )

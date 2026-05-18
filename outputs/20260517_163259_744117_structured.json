@@ -1,0 +1,219 @@
+{
+  "session_id": "20260517_163259_744117",
+  "generated_at": "2026-05-17T16:33:03.958977",
+  "output_mode": "separate",
+  "headers": [
+    "合同编号",
+    "甲方",
+    "合同金额",
+    "签订日期",
+    "乙方"
+  ],
+  "field_details": {
+    "测试合同1.docx": {
+      "合同编号": {
+        "field": "合同编号",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "甲方": {
+        "field": "甲方",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "合同金额": {
+        "field": "合同金额",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "签订日期": {
+        "field": "签订日期",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "乙方": {
+        "field": "乙方",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      }
+    },
+    "测试合同2.pdf": {
+      "合同编号": {
+        "field": "合同编号",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "甲方": {
+        "field": "甲方",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "合同金额": {
+        "field": "合同金额",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "签订日期": {
+        "field": "签订日期",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "乙方": {
+        "field": "乙方",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      }
+    },
+    "测试合同3.docx": {
+      "合同编号": {
+        "field": "合同编号",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "甲方": {
+        "field": "甲方",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "合同金额": {
+        "field": "合同金额",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "签订日期": {
+        "field": "签订日期",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      },
+      "乙方": {
+        "field": "乙方",
+        "value": "LLM_ERROR",
+        "confidence": 0
+      }
+    }
+  },
+  "errors": [
+    "批量 LLM 提取失败，将回退逐字段：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-aadc667f-da3e-9b34-b59e-86cfb437de8d', 'request_id': 'aadc667f-da3e-9b34-b59e-86cfb437de8d'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-0ab5e405-9b3a-9e9f-a05c-5d349da8cacb', 'request_id': '0ab5e405-9b3a-9e9f-a05c-5d349da8cacb'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-c526d35d-0b45-9f75-b7b2-36ab8508c529', 'request_id': 'c526d35d-0b45-9f75-b7b2-36ab8508c529'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-966e414b-e0fe-9ba6-9a20-3f893dc8b39c', 'request_id': '966e414b-e0fe-9ba6-9a20-3f893dc8b39c'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-0fa99c7b-98dc-995e-b3d1-0ad5a5f63db2', 'request_id': '0fa99c7b-98dc-995e-b3d1-0ad5a5f63db2'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-02a5693f-6f80-96ab-b136-d53f0fbf7cba', 'request_id': '02a5693f-6f80-96ab-b136-d53f0fbf7cba'}",
+    "批量 LLM 提取失败，将回退逐字段：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-2bc585ea-772c-9b60-b414-d21885e7dc82', 'request_id': '2bc585ea-772c-9b60-b414-d21885e7dc82'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-eef74120-3ac7-9302-9d47-607684d2215c', 'request_id': 'eef74120-3ac7-9302-9d47-607684d2215c'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-c731d528-9b44-905c-8799-9552ea8c822f', 'request_id': 'c731d528-9b44-905c-8799-9552ea8c822f'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-bb0b8ed9-d898-94af-a7c6-cbb35dde19b2', 'request_id': 'bb0b8ed9-d898-94af-a7c6-cbb35dde19b2'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-8ddefee9-d366-9400-ad19-f00815049029', 'request_id': '8ddefee9-d366-9400-ad19-f00815049029'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-62f5f38a-8562-9f5d-8c04-5aee4659df14', 'request_id': '62f5f38a-8562-9f5d-8c04-5aee4659df14'}",
+    "批量 LLM 提取失败，将回退逐字段：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-85a034b9-e9bd-956f-b480-693db8d570cc', 'request_id': '85a034b9-e9bd-956f-b480-693db8d570cc'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-81cc2669-d207-9193-8dff-84b0930ce1ab', 'request_id': '81cc2669-d207-9193-8dff-84b0930ce1ab'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-4e893658-2506-97bd-a700-0a4bfd073eb9', 'request_id': '4e893658-2506-97bd-a700-0a4bfd073eb9'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-9c75ec29-3619-9393-a890-4622c27030c9', 'request_id': '9c75ec29-3619-9393-a890-4622c27030c9'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-3b592491-ffc2-96a4-8002-7261c912d42c', 'request_id': '3b592491-ffc2-96a4-8002-7261c912d42c'}",
+    "LLM 调用失败：Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the \"use free tier only\" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-7442c08a-c09f-9017-bdf3-dd23d2ecc976', 'request_id': '7442c08a-c09f-9017-bdf3-dd23d2ecc976'}"
+  ],
+  "logs_tail": [
+    {
+      "action": "PreprocessingAgent",
+      "detail": "处理完成：D:\\browser\\homework\\document-agent\\document-agent\\uploads\\20260517_163259_744117\\测试合同1.docx，共 7 个文本块"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "快速路径：块数/总字数低于阈值，已跳过向量检索以减少 Embedding 调用"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：合同编号"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：甲方"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：合同金额"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：签订日期"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：乙方"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "提取完成，共 5 个字段"
+    },
+    {
+      "action": "PreprocessingAgent",
+      "detail": "检测到原生PDF：D:\\browser\\homework\\document-agent\\document-agent\\uploads\\20260517_163259_744117\\测试合同2.pdf"
+    },
+    {
+      "action": "PreprocessingAgent",
+      "detail": "处理完成：D:\\browser\\homework\\document-agent\\document-agent\\uploads\\20260517_163259_744117\\测试合同2.pdf，共 6 个文本块"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "快速路径：块数/总字数低于阈值，已跳过向量检索以减少 Embedding 调用"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：合同编号"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：甲方"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：合同金额"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：签订日期"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：乙方"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "提取完成，共 5 个字段"
+    },
+    {
+      "action": "PreprocessingAgent",
+      "detail": "处理完成：D:\\browser\\homework\\document-agent\\document-agent\\uploads\\20260517_163259_744117\\测试合同3.docx，共 6 个文本块"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "快速路径：块数/总字数低于阈值，已跳过向量检索以减少 Embedding 调用"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：合同编号"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：甲方"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：合同金额"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：签订日期"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "开始提取字段：乙方"
+    },
+    {
+      "action": "ExtractionAgent",
+      "detail": "提取完成，共 5 个字段"
+    }
+  ],
+  "output_table": "D:\\browser\\homework\\document-agent\\document-agent\\outputs\\20260517_163259_744117_结果.xlsx",
+  "filled_template": "D:\\browser\\homework\\document-agent\\document-agent\\outputs\\20260517_163259_744117_台账填写.xlsx"
+}
